@@ -779,6 +779,8 @@
     "rulesErrorInvalidUrlDescription": "Enter a valid URL path or pattern (e.g., /api/*).",
     "rulesErrorInvalidIpAddress": "Invalid IP address",
     "rulesErrorInvalidIpAddressDescription": "Enter a valid IPv4 or IPv6 address.",
+    "rulesErrorInvalidFqdn": "Invalid FQDN",
+    "rulesErrorInvalidFqdnDescription": "Enter a valid fully qualified domain name (e.g., myhome.example.com).",
     "rulesErrorUpdateDescription": "An error occurred while updating rules",
     "rulesErrorInvalidPriority": "Invalid priority",
     "rulesErrorInvalidPriorityDescription": "Enter a whole number of 1 or higher.",

@@ -782,6 +782,8 @@
     "rulesErrorUpdateDescription": "Kurallar güncellenirken bir hata oluştu",
     "rulesErrorInvalidPriority": "Geçersiz öncelik",
     "rulesErrorInvalidPriorityDescription": "1 veya daha büyük bir tamsayı girin.",
+    "rulesErrorInvalidFqdn": "Geçersiz tam nitelikli alan adı",
+    "rulesErrorInvalidFqdnDescription": "Geçerli bir tam nitelikli alan adı girin (örneğin, myhome.example.com).",
     "rulesErrorDuplicatePriority": "Yinelenen öncelikler",
     "rulesErrorDuplicatePriorityDescription": "Her kuralın benzersiz bir öncelik numarası olmalıdır.",
     "rulesErrorValidation": "Geçersiz kurallar",
