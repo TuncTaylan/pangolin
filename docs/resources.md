@@ -77,6 +77,17 @@ can do.
    `server/lib/traefik/` (public) or the Newt/Olm message builders in
    `server/routers/newt/` and `server/routers/olm/` (private).
 
+## Public-resource access-rule FQDN matching
+
+Public-resource access rules support `FQDN` in addition to `IP` and `CIDR`.
+The rule value is a hostname such as `myhome.example.com`; Pangolin resolves
+its A and AAAA records server-side and compares the resulting addresses with
+the connecting client's IP. DNS answers are cached according to their TTL,
+with a 5-second minimum and 5-minute maximum refresh interval. If one address
+family temporarily fails to resolve, its last successful answers are retained
+and resolution is retried within 30 seconds. The next request after an answer
+expires triggers refresh, so no service restart is required.
+
 ## Integration API aliases
 
 Integration API resource routes always register the legacy path **and** the new
