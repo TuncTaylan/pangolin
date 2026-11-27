@@ -2,6 +2,7 @@ import { COUNTRIES } from "@server/db/countries";
 import { isValidRegionId } from "@server/db/regions";
 import {
     isValidCIDR,
+    isValidFqdn,
     isValidHttpMethodList,
     isValidIP,
     isValidUrlGlobPattern
@@ -16,6 +17,7 @@ type TranslateFn = (
 export const POLICY_RULE_MATCH_TYPES = [
     "CIDR",
     "IP",
+    "FQDN",
     "PATH",
     "COUNTRY",
     "COUNTRY_IS_NOT",
@@ -71,6 +73,10 @@ export function createPolicyRuleValueSchema(t: TranslateFn, match: string) {
         case "IP":
             return required.refine(isValidIP, {
                 message: t("rulesErrorInvalidIpAddressDescription")
+            });
+        case "FQDN":
+            return required.refine(isValidFqdn, {
+                message: t("rulesErrorInvalidFqdnDescription")
             });
         case "PATH":
             return required.refine(isValidUrlGlobPattern, {
@@ -220,15 +226,17 @@ export function validatePolicyRuleValue(
             ? "rulesErrorInvalidIpAddressRange"
             : match === "IP"
               ? "rulesErrorInvalidIpAddress"
-              : match === "PATH"
-                ? "rulesErrorInvalidUrl"
-                : match === "REGION"
-                  ? "rulesErrorInvalidRegion"
-                  : match === "COUNTRY"
-                    ? "rulesErrorInvalidCountry"
-                    : match === "ASN"
-                      ? "rulesErrorInvalidAsn"
-                      : "rulesErrorValidation";
+              : match === "FQDN"
+                ? "rulesErrorInvalidFqdn"
+                : match === "PATH"
+                  ? "rulesErrorInvalidUrl"
+                  : match === "REGION"
+                    ? "rulesErrorInvalidRegion"
+                    : match === "COUNTRY"
+                      ? "rulesErrorInvalidCountry"
+                      : match === "ASN"
+                        ? "rulesErrorInvalidAsn"
+                        : "rulesErrorValidation";
 
     return {
         success: false,

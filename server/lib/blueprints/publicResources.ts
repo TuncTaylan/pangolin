@@ -53,6 +53,7 @@ import {
     isValidCIDR,
     isValidHttpMethodList,
     isValidIP,
+    isValidFqdn,
     isValidUrlGlobPattern,
     parseHttpMethodList
 } from "../validators";
@@ -1639,6 +1640,10 @@ function validateRule(rule: any) {
         if (!isValidIP(rule.value)) {
             throw new Error(`Invalid IP provided: ${rule.value}`);
         }
+    } else if (rule.match === "fqdn") {
+        if (!isValidFqdn(rule.value)) {
+            throw new Error(`Invalid FQDN provided: ${rule.value}`);
+        }
     } else if (rule.match === "path") {
         if (!isValidUrlGlobPattern(rule.value)) {
             throw new Error(`Invalid URL glob pattern: ${rule.value}`);
@@ -2023,8 +2028,7 @@ async function syncInlinePolicyRules(
                     .set({
                         action: getRuleAction(rule.action) as
                             "ACCEPT" | "DROP" | "PASS",
-                        match: rule.match.toUpperCase() as
-                            "CIDR" | "IP" | "PATH",
+                        match: rule.match.toUpperCase() as ResourceRule["match"],
                         value: getRuleValue(
                             rule.match.toUpperCase(),
                             rule.value
@@ -2039,7 +2043,7 @@ async function syncInlinePolicyRules(
                 resourcePolicyId: policyId,
                 action: getRuleAction(rule.action) as
                     "ACCEPT" | "DROP" | "PASS",
-                match: rule.match.toUpperCase() as "CIDR" | "IP" | "PATH",
+                match: rule.match.toUpperCase() as ResourceRule["match"],
                 value: getRuleValue(rule.match.toUpperCase(), rule.value),
                 priority: intendedPriority
             });

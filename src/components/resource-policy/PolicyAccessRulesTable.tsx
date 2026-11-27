@@ -342,6 +342,7 @@ export function PolicyAccessRulesTable({
         () => ({
             PATH: t("path"),
             IP: "IP",
+            FQDN: "FQDN",
             CIDR: t("ipAddressRange"),
             COUNTRY: t("country"),
             COUNTRY_IS_NOT: t("countryIsNot"),
@@ -577,6 +578,9 @@ export function PolicyAccessRulesTable({
                                 {RuleMatch.PATH}
                             </SelectItem>
                             <SelectItem value="IP">{RuleMatch.IP}</SelectItem>
+                            <SelectItem value="FQDN">
+                                {RuleMatch.FQDN}
+                            </SelectItem>
                             <SelectItem value="CIDR">
                                 {RuleMatch.CIDR}
                             </SelectItem>

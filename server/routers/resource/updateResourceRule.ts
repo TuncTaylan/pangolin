@@ -165,6 +165,7 @@ export async function updateResourceRule(
             resource.defaultResourcePolicyId !== null;
 
         let existingMatch: ResourceRuleMatchType;
+        let existingValue: string;
 
         if (isInlinePolicy) {
             const policyId = resource.defaultResourcePolicyId!;
@@ -204,6 +205,7 @@ export async function updateResourceRule(
                 );
             }
             existingMatch = parsedExistingMatch.data;
+            existingValue = existingRule.value;
         } else {
             // Verify that the rule exists and belongs to the specified resource
             const [existingRule] = await db
@@ -242,21 +244,20 @@ export async function updateResourceRule(
                 );
             }
             existingMatch = parsedExistingMatch.data;
+            existingValue = existingRule.value;
         }
 
         const match = updateData.match || existingMatch;
-        const { value } = updateData;
+        const value = updateData.value ?? existingValue;
 
-        if (value !== undefined) {
-            const valueValidationError = getResourceRuleValueValidationError(
-                match,
-                value
+        const valueValidationError = getResourceRuleValueValidationError(
+            match,
+            value
+        );
+        if (valueValidationError) {
+            return next(
+                createHttpError(HttpCode.BAD_REQUEST, valueValidationError)
             );
-            if (valueValidationError) {
-                return next(
-                    createHttpError(HttpCode.BAD_REQUEST, valueValidationError)
-                );
-            }
         }
 
         // Update the rule

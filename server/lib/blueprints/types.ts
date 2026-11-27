@@ -5,7 +5,7 @@ import { MaintenanceSchema } from "#dynamic/lib/blueprints/MaintenanceSchema";
 import { MtlsSchema } from "#dynamic/lib/blueprints/MtlsSchema";
 import { resourceModeSupportsMtls } from "@server/lib/mtlsModes";
 import { isValidRegionId } from "@server/db/regions";
-import { isValidHttpMethodList } from "@server/lib/validators";
+import { isValidFqdn, isValidHttpMethodList } from "@server/lib/validators";
 import { routePathSchema, wildcardSubdomainSchema } from "@server/lib/schemas";
 import config from "@server/lib/config";
 import {
@@ -161,6 +161,7 @@ export const RuleSchema = z
             "cidr",
             "path",
             "ip",
+            "fqdn",
             "country",
             "country_is_not",
             "asn",
@@ -183,6 +184,18 @@ export const RuleSchema = z
         {
             path: ["value"],
             message: "Value must be a valid IP address when match is 'ip'"
+        }
+    )
+    .refine(
+        (rule) => {
+            if (rule.match === "fqdn") {
+                return isValidFqdn(rule.value);
+            }
+            return true;
+        },
+        {
+            path: ["value"],
+            message: "Value must be a valid FQDN when match is 'fqdn'"
         }
     )
     .refine(

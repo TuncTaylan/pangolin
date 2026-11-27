@@ -43,6 +43,7 @@ import {
 } from "@server/db";
 import config from "@server/lib/config";
 import { isIpInCidr, stripPortFromHost } from "@server/lib/ip";
+import { isIpInFqdn } from "@server/lib/fqdn";
 import { isPathAllowed } from "@server/lib/pathMatch";
 import { matchesPath } from "@server/lib/traefik/rule";
 import { rewriteRequestPath } from "@server/lib/traefik/middleware";
@@ -1685,6 +1686,12 @@ async function checkRules(
         ) {
             return rule.action as any;
         } else if (clientIp && rule.match == "IP" && clientIp == rule.value) {
+            return rule.action as any;
+        } else if (
+            clientIp &&
+            rule.match === "FQDN" &&
+            (await isIpInFqdn(clientIp, rule.value))
+        ) {
             return rule.action as any;
         } else if (
             path &&

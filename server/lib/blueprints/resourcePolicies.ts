@@ -23,6 +23,7 @@ import {
     isValidCIDR,
     isValidHttpMethodList,
     isValidIP,
+    isValidFqdn,
     isValidUrlGlobPattern,
     ResourceRuleMatchType
 } from "../validators";
@@ -65,6 +66,10 @@ export async function updateResourcePolicies(
             } else if (rule.match === "ip" && !isValidIP(rule.value)) {
                 throw new Error(
                     `Invalid IP provided in resource policy '${policyNiceId}': ${rule.value}`
+                );
+            } else if (rule.match === "fqdn" && !isValidFqdn(rule.value)) {
+                throw new Error(
+                    `Invalid FQDN provided in resource policy '${policyNiceId}': ${rule.value}`
                 );
             } else if (
                 rule.match === "path" &&

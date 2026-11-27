@@ -1,6 +1,7 @@
 import {
     getResourceRuleValueValidationError,
     isValidDomain,
+    isValidFqdn,
     isValidUrlGlobPattern,
     parseHttpMethodList
 } from "./validators";
@@ -23,6 +24,53 @@ function runTests() {
         isValidDomain("example.invalid-tld"),
         false,
         "Domain with unknown TLD should be invalid"
+    );
+
+    console.log("Running FQDN validation tests...");
+    assertEquals(
+        isValidFqdn("myhome.example.com"),
+        true,
+        "FQDN should be valid"
+    );
+    assertEquals(
+        isValidFqdn("sub-domain.example.net"),
+        true,
+        "Hyphenated FQDN should be valid"
+    );
+    assertEquals(
+        isValidFqdn("myhome"),
+        false,
+        "Single-label host should be invalid"
+    );
+    assertEquals(
+        isValidFqdn("https://example.com"),
+        false,
+        "URL should not be accepted as FQDN"
+    );
+    assertEquals(
+        isValidFqdn("192.0.2.1"),
+        false,
+        "IP address should not be accepted as FQDN"
+    );
+    assertEquals(
+        isValidFqdn("-invalid.example.com"),
+        false,
+        "Invalid label prefix should be rejected"
+    );
+    assertEquals(
+        isValidFqdn("invalid..example.com"),
+        false,
+        "Empty label should be rejected"
+    );
+    assertEquals(
+        getResourceRuleValueValidationError("FQDN", "myhome.example.com"),
+        null,
+        "Valid FQDN rule should pass validation"
+    );
+    assertEquals(
+        getResourceRuleValueValidationError("FQDN", "not a hostname"),
+        "Invalid FQDN provided",
+        "Invalid FQDN rule should fail validation"
     );
 
     console.log("Running URL pattern validation tests...");

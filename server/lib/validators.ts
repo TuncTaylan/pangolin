@@ -72,6 +72,7 @@ export function isValidUrlGlobPattern(pattern: string): boolean {
 export const RESOURCE_RULE_MATCH_TYPES = [
     "CIDR",
     "IP",
+    "FQDN",
     "PATH",
     "COUNTRY",
     "COUNTRY_IS_NOT",
@@ -116,6 +117,27 @@ export function isValidHttpMethodList(value: string): boolean {
     );
 }
 
+
+/**
+ * Validate a fully-qualified DNS hostname (not an IP address or URL).
+ */
+export function isValidFqdn(value: string): boolean {
+    const hostname = value.trim().replace(/\.$/, "");
+    if (!hostname || hostname.length > 253 || !hostname.includes(".")) {
+        return false;
+    }
+
+    // A dotted-decimal address is an IP match, not an FQDN.
+    if (isValidIP(hostname)) return false;
+
+    return hostname.split(".").every(
+        (label) =>
+            label.length >= 1 &&
+            label.length <= 63 &&
+            /^[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?$/.test(label)
+    );
+}
+
 export type ResourceRuleMatchType = (typeof RESOURCE_RULE_MATCH_TYPES)[number];
 
 export function getResourceRuleValueValidationError(
@@ -127,6 +149,8 @@ export function getResourceRuleValueValidationError(
             return isValidCIDR(value) ? null : "Invalid CIDR provided";
         case "IP":
             return isValidIP(value) ? null : "Invalid IP provided";
+        case "FQDN":
+            return isValidFqdn(value) ? null : "Invalid FQDN provided";
         case "PATH":
             return isValidUrlGlobPattern(value)
                 ? null
